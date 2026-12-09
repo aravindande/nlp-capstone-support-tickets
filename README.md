@@ -2,7 +2,7 @@
 
 NLP capstone · Master 2 DSBA, EDC Paris Business School · Topic 10 (free topic, validated by the teacher)
 
-Team: Aravind ANDE · Harshita SANIGANDLA · Shubham Jagdishbhai RUPARELIYA · Vamshi SANKENDLA
+Team: Aravind ANDE · Harshita SANIGANDLA · Mohammad Rahil
 
 ---
 
@@ -158,8 +158,7 @@ Create a Streamlit Space and upload `app.py`, `requirements.txt`, `src/`, `model
 |---|---|
 | Aravind ANDE | *to fill in* |
 | Harshita SANIGANDLA | *to fill in* |
-| Shubham Jagdishbhai RUPARELIYA | *to fill in* |
-| Vamshi SANKENDLA | *to fill in* |
+| Mohammad Rahil | *to fill in* |
 
 **Use of AI assistants:** *to fill in*: which parts were drafted with an AI assistant, what was rejected or
 corrected, and how results were checked (for example: the scikit-learn parity test, two identical runs with
