@@ -1,4 +1,4 @@
-# nlp-capstone-support-tickets: support ticket classification and routing
+# TicketRouter: Routing Customer Support Tickets with NLP
 
 NLP capstone · Master 2 DSBA, EDC Paris Business School · 
 

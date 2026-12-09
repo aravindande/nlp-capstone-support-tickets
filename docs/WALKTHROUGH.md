@@ -1,6 +1,6 @@
 # Project walkthrough and study guide
 
-Support Ticket Classification and Routing · Master 2 DSBA capstone
+TicketRouter: Routing Customer Support Tickets with NLP · Master 2 DSBA capstone
 
 This guide explains every step of the pipeline in plain words, with the real numbers from the run on
 16 November 2026 (Colab, T4 GPU, seed 42). Read it alongside

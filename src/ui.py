@@ -80,6 +80,8 @@ header[data-testid="stHeader"] {background: transparent;}
 .hero h1 .grad {background: linear-gradient(90deg, #fff, #A5F3FC, #F9A8D4, #fff); background-size: 200% auto;
   -webkit-background-clip: text; background-clip: text; color: transparent; animation: textShimmer 5s linear infinite;}
 .hero h1 .wave {display: inline-block; animation: wave 2.4s ease-in-out infinite; transform-origin: 70% 70%;}
+.hero .subtitle {position: relative; font-size: 1.3rem; font-weight: 700; color: #E0F2FE; margin: -4px 0 12px;
+  letter-spacing: -.01em; opacity: 0; animation: fadeUp .8s var(--ease) .2s forwards;}
 .hero p {margin: 0; opacity: .92; font-size: 1.05rem; max-width: 640px; position: relative; line-height: 1.55;}
 .hero .tags {margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap; position: relative;}
 .hero .tag {background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.24); padding: 6px 13px;
@@ -242,7 +244,8 @@ def hero() -> str:
     tag_html = "".join(f"<span class='tag' style='{_delay(i, .08, .35)}'>{t}</span>" for i, t in enumerate(tags))
     return ("<div class='hero'><span class='orb o1'></span><span class='orb o2'></span><span class='orb o3'></span>"
             "<div class='badge'><span class='dot'></span>Model online · NLP capstone</div>"
-            "<h1><span class='wave'>📨</span> <span class='grad'>Support Ticket Router</span></h1>"
+            "<h1><span class='wave'>📨</span> <span class='grad'>TicketRouter</span></h1>"
+            "<div class='subtitle'>Routing Customer Support Tickets with NLP</div>"
             "<p>Paste a customer message and send it to the right team in milliseconds, with the words that "
             "drove the decision and an honest warning when the model should not be trusted.</p>"
             f"<div class='tags'>{tag_html}</div></div>")

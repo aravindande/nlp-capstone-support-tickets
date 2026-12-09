@@ -27,7 +27,7 @@ EXAMPLES = {
     "✨ Other": "Please add a gift message to my order",
 }
 
-st.set_page_config(page_title="Support Ticket Router", page_icon="📨", layout="wide")
+st.set_page_config(page_title="TicketRouter · Routing Customer Support Tickets with NLP", page_icon="📨", layout="wide")
 st.markdown(ui.CSS, unsafe_allow_html=True)
 
 
