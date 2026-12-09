@@ -4,6 +4,11 @@ NLP capstone · Master 2 DSBA, EDC Paris Business School ·
 
 Team: Aravind ANDE · Harshita SANIGANDLA · Mohammad Rahil
 
+### 🚀 [Open the live app → nlp-capstone-support-tickets.streamlit.app](https://nlp-capstone-support-tickets.streamlit.app)
+
+Hosted free on Streamlit Community Cloud from this repository's `main` branch. If the page says the app is
+asleep, click **"Yes, get this app back up!"** and wait about 30 seconds.
+
 ---
 
 ## 1. Problem
@@ -133,10 +138,10 @@ Tests and data download: `pip install -r requirements-dev.txt`, then `python tes
 
 `notebooks/support_ticket_pipeline_with_outputs.ipynb` is the run behind every number above.
 
-### Publishing on Hugging Face Spaces (optional)
+### Online version
 
-Create a Streamlit Space and upload `app.py`, `requirements.txt`, `src/`, `models/` and
-`dashboard/results.json`. No secret is needed: the app makes no API call.
+The app is deployed on Streamlit Community Cloud: <https://nlp-capstone-support-tickets.streamlit.app>.
+Every push to `main` redeploys it automatically. No secret is needed: the app makes no API call.
 
 ## 6. Repository structure
 

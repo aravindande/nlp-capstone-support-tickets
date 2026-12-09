@@ -237,7 +237,7 @@ def _delay(i: int, step: float = 0.08, start: float = 0.0) -> str:
 
 
 def hero() -> str:
-    tags = ["🧠 TF-IDF + logistic regression", "🗂️ 6 queues + urgent flag", "🔒 Runs locally",
+    tags = ["🧠 TF-IDF + logistic regression", "🗂️ 6 queues + urgent flag", "🔒 No external AI calls",
             "🕶️ Anonymises personal data", "📈 0.91 macro F1 (DistilBERT)"]
     tag_html = "".join(f"<span class='tag' style='{_delay(i, .08, .35)}'>{t}</span>" for i, t in enumerate(tags))
     return ("<div class='hero'><span class='orb o1'></span><span class='orb o2'></span><span class='orb o3'></span>"
