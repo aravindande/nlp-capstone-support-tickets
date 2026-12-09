@@ -91,6 +91,10 @@ on validation.
   *"Shipping info shows a state I don't live in"* is labelled **account** (category "Account & Shipping")
   but predicted **delivery**; *"Login required error appears for guest checkout"* is labelled **billing**
   but predicted **account**.
+* **New, hand-written tickets:** on the 36 tickets in `data/new_tickets_example.csv`, written by us in our
+  own words, the app's TF-IDF model routes **67%** correctly, against 84% accuracy on the dataset's test
+  set. The training text is templated, so the model has learnt its phrasing; this is the clearest sign that
+  real tickets are needed (see Limits).
 * **Why the app uses TF-IDF and not DistilBERT:** it is 0.06 F1 behind but runs instantly on any laptop
   without a GPU, and its decisions can be explained word by word. `tests/test_model.py` checks that the
   app's predictions match scikit-learn (largest probability difference 0.0001).
@@ -114,7 +118,8 @@ The app has three tabs: route one ticket, route a CSV (`data/new_tickets_example
 so the app shows accuracy), and the model results. It handles empty input, very long input, unknown words,
 non-English text and malformed CSV files with a clear message.
 
-Tests: `python tests/test_model.py`
+Tests and data download: `pip install -r requirements-dev.txt`, then `python tests/test_model.py` and
+`python scripts/download_data.py`.
 
 ### The notebook (training and evaluation, Google Colab)
 
@@ -144,9 +149,10 @@ Create a Streamlit Space and upload `app.py`, `requirements.txt`, `src/`, `model
 | `models/tfidf_model.json` | Trained TF-IDF + logistic regression: vocabulary, IDF, weights, urgency threshold |
 | `notebooks/support_ticket_pipeline.ipynb` | Full pipeline: audit → cleaning → EDA → split → models → evaluation → error analysis → export |
 | `notebooks/support_ticket_pipeline_with_outputs.ipynb` | Same notebook with every table and chart |
-| `data/` | `tickets_raw.csv` (dataset copy, 100 kB), example CSVs for the app |
+| `requirements.txt`, `requirements-dev.txt` | Libraries for the app; extra libraries for tests and the data script |
+| `data/` | `tickets_raw.csv` (dataset copy, 118 kB), example CSVs for the app |
 | `scripts/download_data.py` | Downloads the dataset from Hugging Face |
-| `tests/test_model.py` | Parity with scikit-learn and the unexpected-input cases |
+| `tests/test_model.py` | Parity with scikit-learn, unexpected-input cases, CSV routing, accuracy on new tickets |
 | `dashboard/` | HTML results dashboard (`dashboard_with_results.html` opens with a double-click) |
 | `docs/` | Data audit, step-by-step walkthrough, presentation plan |
 | `presentation/` | Slides (optional) and the three demo inputs |

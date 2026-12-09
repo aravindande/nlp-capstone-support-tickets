@@ -1,0 +1,7 @@
+# Extra tools for the data download script and the tests
+-r requirements.txt
+datasets>=3.0
+pytest>=8.0
+
+# The notebook installs its own libraries in Google Colab
+# (scikit-learn, torch, transformers, matplotlib, anthropic).

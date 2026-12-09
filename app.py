@@ -107,31 +107,27 @@ with tab_batch:
             cols_lower = {str(c).lower().strip(): c for c in df.columns}
             if "ticket" not in cols_lower:
                 st.error(f"No `ticket` column. Columns found: {', '.join(map(str, df.columns)) or 'none'}.")
+            elif df.empty:
+                st.info("The file has a `ticket` column but no rows.")
             else:
                 if len(df) > MAX_BATCH_ROWS:
                     st.warning(f"Only the first {MAX_BATCH_ROWS} rows are routed.")
                     df = df.head(MAX_BATCH_ROWS)
-                rows = []
-                for t in df[cols_lower["ticket"]]:
-                    if pd.isna(t) or not str(t).strip():
-                        rows.append({"queue": None, "confidence": None, "urgent": None, "note": "empty ticket"})
-                        continue
-                    p = router.predict(str(t))
-                    rows.append({"queue": p.queue, "confidence": round(p.confidence, 3),
-                                 "urgent": p.urgent, "note": " ".join(p.warnings)})
+                rows = router.route_many(df[cols_lower["ticket"]].tolist())
                 out = pd.concat([df.reset_index(drop=True), pd.DataFrame(rows)], axis=1)
-                routed = out["queue"].notna()
+                routed = out["pred_queue"].notna()
                 items = [(f"{int(routed.sum())}", "Tickets routed", None),
-                         (f"{int(out['urgent'].fillna(False).astype(bool).sum())}", "Flagged urgent", None),
-                         (f"{(out['note'].fillna('') != '').sum()}", "Need a human check", None)]
+                         (f"{int((out['pred_urgent'] == True).sum())}", "Flagged urgent", None),  # noqa: E712
+                         (f"{int((out['pred_note'].fillna('') != '').sum())}", "Need a human check", None)]
                 if "expected_queue" in cols_lower:
                     exp = out[cols_lower["expected_queue"]].astype(str).str.strip().str.lower()
-                    acc = (exp[routed] == out.loc[routed, "queue"]).mean() if routed.any() else float("nan")
-                    items.insert(0, (f"{acc:.0%}", "Accuracy vs expected_queue", None))
+                    acc = (exp[routed] == out.loc[routed, "pred_queue"]).mean() if routed.any() else None
+                    items.insert(0, (f"{acc:.0%}" if acc is not None else "–", "Accuracy vs expected_queue", None))
                 st.markdown(ui.kpis(items[:4]), unsafe_allow_html=True)
-                counts = out["queue"].value_counts()
-                st.markdown(ui.prob_card((counts / counts.sum()).to_dict(), "Share of tickets per queue"),
-                            unsafe_allow_html=True)
+                counts = out["pred_queue"].value_counts()
+                if counts.sum():
+                    st.markdown(ui.prob_card((counts / counts.sum()).to_dict(), "Share of tickets per queue"),
+                                unsafe_allow_html=True)
                 st.write("")
                 st.dataframe(out, width="stretch", hide_index=True)
                 st.download_button("⬇️  Download routed CSV", out.to_csv(index=False).encode("utf-8"),

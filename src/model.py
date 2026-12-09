@@ -139,6 +139,20 @@ class TicketRouter:
             warnings=warnings,
         )
 
+    def route_many(self, texts) -> list[dict]:
+        """Route a list of tickets (used by the CSV tab). Empty or missing tickets are reported, not routed.
+        Keys start with pred_ so they never clash with columns already in the user's file."""
+        rows = []
+        for t in texts:
+            if t is None or (isinstance(t, float) and math.isnan(t)) or not str(t).strip():
+                rows.append({"pred_queue": None, "pred_confidence": None, "pred_urgent": None,
+                             "pred_note": "empty ticket"})
+                continue
+            p = self.predict(str(t))
+            rows.append({"pred_queue": p.queue, "pred_confidence": round(p.confidence, 3),
+                         "pred_urgent": p.urgent, "pred_note": " ".join(p.warnings)})
+        return rows
+
     def max_parity_gap(self) -> float:
         """Largest probability difference against scikit-learn on the exported test tickets."""
         worst = 0.0
