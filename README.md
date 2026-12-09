@@ -1,6 +1,6 @@
 # nlp-capstone-support-tickets: support ticket classification and routing
 
-NLP capstone · Master 2 DSBA, EDC Paris Business School · Topic 10 (free topic, validated by the teacher)
+NLP capstone · Master 2 DSBA, EDC Paris Business School · 
 
 Team: Aravind ANDE · Harshita SANIGANDLA · Mohammad Rahil
 
