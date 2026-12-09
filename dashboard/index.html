@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Routing Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f2; --surface:#ffffff; --surface-2:#f0eee9; --ink:#1d1f24; --ink-2:#4b5059; --ink-3:#7a808a;
+  --line:#e2dfd8; --accent:#3a54c4; --accent-soft:#e6eafb; --good:#1f8a5b; --good-soft:#e2f4ea;
+  --bad:#c0392b; --bad-soft:#fbe7e4; --warn:#b7791f; --warn-soft:#fdf2dc;
+  --q-billing:#3a54c4; --q-delivery:#2a9d8f; --q-returns:#c2410c; --q-product:#7c3aed; --q-account:#0e7490; --q-other:#6b7280;
+  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121317; --surface:#1b1d22; --surface-2:#23262c; --ink:#eceef2; --ink-2:#b5bac4; --ink-3:#848a95;
+  --line:#2e3138; --accent:#8ea0ff; --accent-soft:#252c4d; --good:#4cc38a; --good-soft:#18392a;
+  --bad:#f0857a; --bad-soft:#41211e; --warn:#e8b45a; --warn-soft:#3d3018;
+  --q-billing:#8ea0ff; --q-delivery:#4fc4b6; --q-returns:#f59e5b; --q-product:#b794f6; --q-account:#4cc2dc; --q-other:#9ca3af;
+  --shadow:none;}}
+:root[data-theme="dark"]{
+  --bg:#121317; --surface:#1b1d22; --surface-2:#23262c; --ink:#eceef2; --ink-2:#b5bac4; --ink-3:#848a95;
+  --line:#2e3138; --accent:#8ea0ff; --accent-soft:#252c4d; --good:#4cc38a; --good-soft:#18392a;
+  --bad:#f0857a; --bad-soft:#41211e; --warn:#e8b45a; --warn-soft:#3d3018;
+  --q-billing:#8ea0ff; --q-delivery:#4fc4b6; --q-returns:#f59e5b; --q-product:#b794f6; --q-account:#4cc2dc; --q-other:#9ca3af;
+  --shadow:none;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 80px}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+h1{font-size:26px;letter-spacing:-.02em;margin:0 0 4px}
+h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--ink-3);font-size:13.5px}
+.lead{color:var(--ink-2);font-size:13.5px;margin:0 0 14px;max-width:780px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);margin:0 -16px 22px;padding:10px 16px;display:flex;gap:6px;overflow-x:auto}
+nav a{color:var(--ink-2);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:var(--surface-2);color:var(--ink)}
+section{margin-bottom:26px;scroll-margin-top:64px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 13.5px Inter,sans-serif;
+  padding:8px 14px;border-radius:10px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#10131f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary{color:#10131f}}
+.btn:hover{filter:brightness(.97)}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:34px 18px;text-align:center;background:var(--surface)}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop h2{font-size:19px;margin-bottom:6px}
+.drop p{color:var(--ink-2);margin:4px auto 16px;max-width:620px}
+.steps{display:grid;gap:8px;text-align:left;max-width:620px;margin:0 auto 18px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding-left:30px;position:relative;color:var(--ink-2);font-size:14px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent);font:600 12px/20px Inter;text-align:center}
+.kpi .label{font-size:12.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.kpi .value{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .target{font-size:13px;color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.pill.good{background:var(--good-soft);color:var(--good)} .pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.neutral{background:var(--surface-2);color:var(--ink-2)}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:12px 14px;border-radius:0 10px 10px 0;font-size:14px;color:var(--ink)}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink-3);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.chosen td{background:var(--accent-soft)}
+.scroll{overflow-x:auto}
+.bar-row{display:grid;grid-template-columns:92px 1fr 52px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+.bar{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:5px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin:8px 0}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.cm{border-collapse:separate;border-spacing:3px;font-size:12px}
+.cm td,.cm th{border:none;padding:0;text-align:center}
+.cm td.cell{width:44px;height:36px;border-radius:6px;font-variant-numeric:tabular-nums;font-weight:600}
+.cm th{font-size:11px;text-transform:none;letter-spacing:0;padding:0 4px}
+.cm th.row{text-align:right}
+textarea{width:100%;min-height:92px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;
+  padding:12px;font:15px/1.5 Inter,sans-serif;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer}
+.route{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 6px}
+.queue-tag{font-weight:700;font-size:20px;padding:6px 14px;border-radius:10px;color:#fff;background:var(--qc)}
+:root[data-theme="dark"] .queue-tag{color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .queue-tag{color:#111}}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,input[type=search]{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px;font:13.5px Inter}
+.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--ink-3)}
+.hidden{display:none!important}
+.stat-line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.stat-line:last-child{border-bottom:none}
+.stat-line b{font-variant-numeric:tabular-nums}
+footer{color:var(--ink-3);font-size:12.5px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Support ticket classification &amp; routing</h1>
+      <div class="sub" id="subtitle">Capstone · Master 2 DSBA, EDC Paris Business School · results dashboard and live routing demo</div>
+    </div>
+    <div class="flex">
+      <span id="loaded-pill" class="pill neutral">No results loaded</span>
+      <button class="btn" id="btn-load-2">Load results.json</button>
+      <button class="btn" id="btn-theme" title="Toggle light/dark">◐</button>
+    </div>
+  </header>
+
+  <!-- empty state -->
+  <section id="empty">
+    <div class="drop" id="drop">
+      <h2>Load the pipeline results</h2>
+      <p>This dashboard reads <span class="mono">results.json</span>, which the Colab notebook writes at the end of a run.
+        Nothing is uploaded anywhere: the file is read in your browser.</p>
+      <ol class="steps">
+        <li>Upload <span class="mono">notebooks/support_ticket_pipeline.ipynb</span> to Google Colab and select a T4 GPU runtime.</li>
+        <li>Choose <b>Runtime → Run all</b>. It takes about 5 minutes.</li>
+        <li>Drop the downloaded <span class="mono">results.json</span> here.</li>
+      </ol>
+      <button class="btn primary" id="btn-load">Choose results.json</button>
+      <input type="file" id="file" accept=".json,application/json" class="hidden">
+      <p class="muted" id="load-error" style="margin-top:14px"></p>
+    </div>
+  </section>
+
+  <div id="app" class="hidden">
+    <nav>
+      <a href="#targets">Charter targets</a><a href="#demo">Live demo</a><a href="#models">Model comparison</a>
+      <a href="#urgency">Urgency</a><a href="#routing">Routing simulation</a><a href="#data">Data audit</a>
+      <a href="#errors">Error analysis</a><a href="#explorer">Test tickets</a>
+    </nav>
+
+    <section id="targets">
+      <h2>Charter success criteria</h2>
+      <p class="lead" id="targets-lead"></p>
+      <div class="grid g3" id="kpis"></div>
+    </section>
+
+    <section id="demo">
+      <div class="card">
+        <h2>Live routing demo</h2>
+        <p class="lead">Type a customer message. The TF-IDF + logistic regression model exported from the notebook runs here in the
+          browser and picks a queue and an urgency flag, using the same threshold chosen on validation.</p>
+        <textarea id="demo-text" placeholder="e.g. I was charged twice for my order and need the money back"></textarea>
+        <div class="chips" id="demo-chips"></div>
+        <div id="demo-out"></div>
+        <p class="muted" id="parity" style="font-size:12.5px;margin:10px 0 0"></p>
+      </div>
+    </section>
+
+    <section id="models">
+      <h2>Model comparison</h2>
+      <p class="lead">Validation scores were used to tune and choose the model; test scores were computed once at the end. The highlighted row is the model chosen on validation.</p>
+      <div class="grid g2">
+        <div class="card scroll"><table id="model-table"></table></div>
+        <div class="card"><h2 style="font-size:15px">F1 per queue (test)</h2><div class="legend" id="pc-legend"></div><div id="per-class"></div></div>
+      </div>
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card scroll"><div class="flex" style="justify-content:space-between"><h2 style="font-size:15px">Confusion matrix (test)</h2>
+          <select id="cm-model"></select></div><p class="muted" style="font-size:12.5px;margin:4px 0 10px">Rows are true queues and columns are predicted queues. The diagonal shows correctly routed tickets.</p><div id="cm"></div></div>
+        <div class="card"><h2 style="font-size:15px">What the TF-IDF model looks at</h2>
+          <p class="muted" style="font-size:12.5px;margin:4px 0 10px">The words and word pairs with the largest weight toward each queue.</p><div id="top-terms"></div></div>
+      </div>
+      <div class="card" style="margin-top:14px" id="history-card"><h2 style="font-size:15px">DistilBERT training (validation after each epoch)</h2><div class="scroll"><table id="history"></table></div></div>
+    </section>
+
+    <section id="urgency">
+      <h2>Urgency flag</h2>
+      <div class="grid g2">
+        <div class="card" id="urgency-detail"></div>
+        <div class="note" id="urgency-note"></div>
+      </div>
+    </section>
+
+    <section id="routing">
+      <div class="card">
+        <h2>Simulated routing test</h2>
+        <p class="lead">The test-set tickets arrive at the help desk and each goes to the queue the router predicts. A ticket is
+          <b>misrouted</b> if an agent would have to reassign it. The dataset has no record of real manual routing, so by default the
+          manual benchmark is the keyword rulebook. Drag the slider to try any manual misroute rate instead, for example one the support team measures.</p>
+        <div class="grid g2">
+          <div>
+            <label for="manual-rate" class="kpi"><span class="label">Assumed manual misroute rate</span></label>
+            <div class="flex"><input type="range" id="manual-rate" min="1" max="60" step="0.5"><b id="manual-rate-val" class="mono" style="min-width:56px;text-align:right"></b></div>
+            <div class="flex" style="margin-top:6px"><button class="btn" id="reset-rate">Reset to keyword-rulebook rate</button></div>
+            <div id="routing-bars" style="margin-top:14px"></div>
+          </div>
+          <div id="routing-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="data">
+      <h2>Data audit</h2>
+      <p class="lead">These week-1 checks change how the results should be read. The full write-up is in <span class="mono">docs/data_audit.md</span>.</p>
+      <div class="grid g3" id="audit-cards"></div>
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card"><h2 style="font-size:15px">Tickets per queue (after cleaning)</h2><div id="queue-dist"></div></div>
+        <div class="card"><h2 style="font-size:15px">Category → queue mapping</h2><div class="scroll"><table id="map-table"></table></div></div>
+      </div>
+    </section>
+
+    <section id="errors">
+      <div class="card">
+        <h2>Error analysis: most confident mistakes</h2>
+        <p class="lead">Test tickets the chosen model routed to the wrong queue, starting with the ones it was most confident about. Check
+          whether each error comes from the model, the category mapping, or the label itself.</p>
+        <div class="scroll"><table id="error-table"></table></div>
+      </div>
+    </section>
+
+    <section id="explorer">
+      <div class="card">
+        <div class="flex" style="justify-content:space-between"><h2>Test-ticket explorer</h2>
+          <div class="flex"><input type="search" id="ex-search" placeholder="Search text…">
+            <select id="ex-filter"><option value="all">All tickets</option><option value="wrong">Chosen model wrong</option>
+              <option value="disagree">Models disagree</option><option value="urgent">Truly urgent</option></select></div></div>
+        <p class="muted" id="ex-count" style="font-size:12.5px"></p>
+        <div class="scroll"><table id="ex-table"></table></div>
+      </div>
+    </section>
+    <footer id="footer"></footer>
+  </div>
+</div>
+
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = (x, d=0) => x == null ? "–" : (x*100).toFixed(d) + "%";
+const f2 = x => x == null ? "–" : Number(x).toFixed(2);
+const qColor = q => `var(--q-${q})`;
+let R = null, M = null, chosen = null;
+
+/* ---------- theme ---------- */
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+                set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+const savedTheme = store.get("theme"); if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+$("#btn-theme").onclick = () => {
+  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = dark ? "light" : "dark"; store.set("theme", dark ? "light" : "dark");
+};
+
+/* ---------- loading ---------- */
+const fileInput = $("#file");
+$("#btn-load").onclick = $("#btn-load-2").onclick = () => fileInput.click();
+fileInput.onchange = e => e.target.files[0] && readFile(e.target.files[0]);
+const drop = $("#drop");
+["dragenter","dragover"].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); if (ev === "drop" || e.target === drop) drop.classList.remove("over"); }));
+document.addEventListener("drop", e => { const f = e.dataTransfer?.files?.[0]; if (f) readFile(f); });
+
+function readFile(f) {
+  const r = new FileReader();
+  r.onload = () => { try { load(JSON.parse(r.result)); } catch (err) { showError("That file is not valid JSON: " + err.message); } };
+  r.readAsText(f);
+}
+function showError(msg){ $("#load-error").textContent = msg; $("#empty").classList.remove("hidden"); }
+
+async function tryAutoLoad() {
+  if (window.EMBEDDED_RESULTS) return load(window.EMBEDDED_RESULTS);
+  for (const url of ["results.json", "../outputs/results.json"]) {
+    try { const res = await fetch(url, {cache:"no-store"}); if (res.ok) return load(await res.json()); } catch {}
+  }
+}
+
+function load(data) {
+  const need = ["meta","test_scores","val_scores","routing","demo_model","criteria"];
+  const missing = need.filter(k => !(k in data));
+  if (missing.length) return showError("This doesn't look like the notebook's results.json (missing: " + missing.join(", ") + ").");
+  R = data; chosen = R.meta.chosen_model;
+  M = buildModel(R.demo_model);
+  $("#empty").classList.add("hidden"); $("#app").classList.remove("hidden");
+  $("#loaded-pill").className = "pill good"; $("#loaded-pill").textContent = "Results from " + R.meta.generated_at;
+  renderAll();
+}
+
+/* ---------- in-browser model (mirrors sklearn TfidfVectorizer + LogisticRegression) ---------- */
+const PUNCT = {"‘":"'","’":"'","“":'"',"”":'"',"–":"-","—":"-","…":"..."," ":" "};
+function pyRegex(p){ let flags = "g"; if (p.startsWith("(?i)")) { p = p.slice(4); flags += "i"; } return new RegExp(p, flags); }
+function buildModel(dm) {
+  const index = new Map(dm.vectorizer.vocabulary.map((t,i) => [t,i]));
+  const pii = Object.entries(dm.pii_patterns || {}).map(([tok, p]) => { try { return [tok, pyRegex(p)]; } catch { return null; } }).filter(Boolean);
+  return { dm, index, pii };
+}
+function cleanText(t, model) {
+  t = String(t).normalize("NFKC");
+  for (const [a,b] of Object.entries(PUNCT)) t = t.split(a).join(b);
+  t = t.replace(/\s+/g, " ").trim();
+  for (const [tok, re] of model.pii) t = t.replace(re, tok);
+  return t;
+}
+function vectorize(text, model) {
+  const toks = text.toLowerCase().match(/[\p{L}\p{N}_]{2,}/gu) || [];
+  const terms = [...toks]; const [lo, hi] = model.dm.vectorizer.ngram_range;
+  if (lo > 1) terms.length = 0;
+  for (let n = Math.max(2, lo); n <= hi; n++) for (let i = 0; i + n <= toks.length; i++) terms.push(toks.slice(i, i+n).join(" "));
+  const tf = new Map();
+  for (const t of terms) { const j = model.index.get(t); if (j !== undefined) tf.set(j, (tf.get(j) || 0) + 1); }
+  const idf = model.dm.vectorizer.idf; let norm = 0; const x = new Map();
+  for (const [j, c] of tf) { const v = (model.dm.vectorizer.sublinear_tf ? 1 + Math.log(c) : c) * idf[j]; x.set(j, v); norm += v*v; }
+  norm = Math.sqrt(norm) || 1; for (const [j, v] of x) x.set(j, v / norm);
+  return x;
+}
+const dot = (x, w) => { let s = 0; for (const [j, v] of x) s += v * w[j]; return s; };
+function predict(raw, model = M) {
+  const text = cleanText(raw, model), x = vectorize(text, model), c = model.dm.category;
+  const z = c.coef.map((w, k) => dot(x, w) + c.intercept[k]); const mx = Math.max(...z);
+  const e = z.map(v => Math.exp(v - mx)), s = e.reduce((a,b) => a+b, 0), probs = e.map(v => v / s);
+  const u = model.dm.urgency, pu = 1 / (1 + Math.exp(-(dot(x, u.coef) + u.intercept)));
+  const best = probs.indexOf(Math.max(...probs));
+  return { text, probs, queue: c.classes[best], pUrgent: pu, urgent: pu >= u.threshold, known: x.size };
+}
+
+/* ---------- rendering ---------- */
+function renderAll(){ renderTargets(); renderDemo(); renderModels(); renderUrgency(); renderRouting(); renderData(); renderErrors(); renderExplorer();
+  $("#footer").innerHTML = `Generated ${esc(R.meta.generated_at)} · seed ${esc(R.meta.seed)} · trained on ${esc(R.meta.device)} · transformer ${esc(R.meta.transformer)}`; }
+
+function statusPill(met){ return met ? '<span class="pill good">✓ Target met</span>' : '<span class="pill bad">✗ Not met</span>'; }
+
+function renderTargets() {
+  const c = R.criteria;
+  $("#targets-lead").innerHTML = `All three criteria are scored on the held-out test set for the model chosen on validation: <b>${esc(chosen)}</b>.`;
+  const items = [
+    ["Queue macro F1", f2(c.macro_f1.achieved), `target ≥ ${f2(c.macro_f1.target)}`, c.macro_f1.met],
+    ["Urgent-ticket recall", f2(c.urgent_recall.achieved), `target ≥ ${f2(c.urgent_recall.target)} · flags ${pct(R.test_scores[chosen].urgency.flagged_share)} of tickets`, c.urgent_recall.met],
+    ["Fewer misrouted tickets", pct(c.misroute_reduction.achieved), `target ≥ ${pct(c.misroute_reduction.target)} vs keyword-rulebook proxy`, c.misroute_reduction.met],
+  ];
+  $("#kpis").innerHTML = items.map(([l,v,t,m]) => `<div class="card kpi"><div class="label">${l}</div><div class="value">${v}</div>
+    <div class="target">${t}</div><div style="margin-top:10px">${statusPill(m)}</div></div>`).join("");
+}
+
+const EXAMPLES = ["I was charged twice for the same order", "My parcel says delivered but it never arrived",
+  "I want to return these shoes, they don't fit", "The blender stopped working after two days",
+  "I can't log in, password reset email never comes", "Please add a gift message to my order", "My payment failed and I need help urgently"];
+function renderDemo() {
+  $("#demo-chips").innerHTML = EXAMPLES.map(e => `<button class="chip">${esc(e)}</button>`).join("");
+  $("#demo-chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { $("#demo-text").value = b.textContent; runDemo(); });
+  $("#demo-text").oninput = runDemo;
+  const ps = R.demo_model.parity_samples || [];
+  if (ps.length) {
+    let worst = 0;
+    for (const s of ps) { const p = predict(s.text); worst = Math.max(worst, Math.abs(p.pUrgent - s.p_urgent), ...p.probs.map((v,i) => Math.abs(v - s.cat_probs[i]))); }
+    $("#parity").innerHTML = worst < 0.002
+      ? `✓ The in-browser model matches scikit-learn on ${ps.length} test tickets (largest probability difference ${worst.toFixed(4)}).`
+      : `⚠ The in-browser model differs from scikit-learn by up to ${worst.toFixed(3)} on ${ps.length} test tickets, so treat demo probabilities as approximate.`;
+  }
+  if (!$("#demo-text").value) $("#demo-text").value = EXAMPLES[0];
+  runDemo();
+}
+function runDemo() {
+  const t = $("#demo-text").value.trim(); const out = $("#demo-out");
+  if (!t) { out.innerHTML = ""; return; }
+  const p = predict(t), cls = R.demo_model.category.classes, thr = R.demo_model.urgency.threshold;
+  const order = cls.map((q,i) => [q, p.probs[i]]).sort((a,b) => b[1]-a[1]);
+  out.innerHTML = `<div class="route"><span class="muted">Route to</span><span class="queue-tag" style="--qc:${qColor(p.queue)}">${esc(p.queue)}</span>
+      ${p.urgent ? '<span class="pill bad">Priority lane: urgent</span>' : '<span class="pill neutral">Standard lane</span>'}
+      <span class="muted" style="font-size:13px">P(urgent) = ${p.pUrgent.toFixed(2)} · threshold ${thr.toFixed(2)}</span></div>
+    ${p.known === 0 ? '<div class="note" style="margin:8px 0">None of these words appear in the training vocabulary, so this prediction falls back to the class priors.</div>' : ""}
+    ${order.map(([q,v]) => bar(q, v, qColor(q), pct(v))).join("")}`;
+}
+function bar(label, v, color, txt){ return `<div class="bar-row"><span>${esc(label)}</span><div class="bar"><i style="width:${Math.max(0,Math.min(1,v))*100}%;background:${color}"></i></div><span class="mono" style="text-align:right">${txt}</span></div>`; }
+
+function renderModels() {
+  const names = Object.keys(R.test_scores);
+  const head = `<tr><th>Model</th><th class="num">Val F1</th><th class="num">Test F1</th><th class="num">Test acc.</th><th class="num">Urgent recall</th><th class="num">Urgent prec.</th></tr>`;
+  $("#model-table").innerHTML = head + names.map(n => { const t = R.test_scores[n], v = R.val_scores[n];
+    return `<tr class="${n === chosen ? "chosen" : ""}"><td>${esc(n)}${n === chosen ? ' <span class="pill neutral">chosen</span>' : ""}</td>
+      <td class="num">${f2(v?.category?.macro_f1)}</td><td class="num"><b>${f2(t.category.macro_f1)}</b></td><td class="num">${f2(t.category.accuracy)}</td>
+      <td class="num">${f2(t.urgency.recall)}</td><td class="num">${f2(t.urgency.precision)}</td></tr>`; }).join("");
+
+  const pcModels = Object.keys(R.per_class_f1 || {}); const pal = ["var(--ink-3)","var(--q-delivery)","var(--accent)","var(--q-product)"];
+  $("#pc-legend").innerHTML = pcModels.map((m,i) => `<span style="--c:${pal[i % pal.length]}">${esc(m)}</span>`).join("");
+  $("#per-class").innerHTML = R.meta.queues.map(q => `<div style="margin:10px 0 4px;font-size:13px;font-weight:600">${esc(q)}</div>` +
+    pcModels.map((m,i) => { const v = R.per_class_f1[m][q]; return `<div class="bar-row" style="margin:2px 0"><span class="muted" style="font-size:12px">${esc(m.replace(" + "," +"))}</span><div class="bar"><i style="width:${v*100}%;background:${pal[i % pal.length]}"></i></div><span class="mono" style="text-align:right">${f2(v)}</span></div>`; }).join("")).join("");
+
+  const sel = $("#cm-model"); sel.innerHTML = Object.keys(R.confusion).map(n => `<option ${n === chosen ? "selected" : ""}>${esc(n)}</option>`).join("");
+  sel.onchange = drawCM; drawCM();
+
+  $("#top-terms").innerHTML = `<div class="grid g3" style="gap:10px">` + R.meta.queues.map(q =>
+    `<div><div style="font-weight:600;font-size:13px;color:${qColor(q)}">${esc(q)}</div><div class="muted" style="font-size:12.5px">${(R.tfidf_top_terms?.[q] || []).slice(0,8).map(esc).join(" · ")}</div></div>`).join("") + `</div>`;
+
+  const h = R.bert_history || [];
+  if (!h.length) $("#history-card").classList.add("hidden");
+  else { const best = Math.max(...h.map(r => r.val_macro_f1));
+    $("#history").innerHTML = `<tr><th>Epoch</th><th class="num">Train loss</th><th class="num">Val macro F1</th><th class="num">Val urgent PR-AUC</th></tr>` +
+      h.map(r => `<tr class="${r.val_macro_f1 === best ? "chosen" : ""}"><td>${r.epoch}${r.val_macro_f1 === best ? ' <span class="pill neutral">kept</span>' : ""}</td><td class="num">${f2(r.train_loss)}</td><td class="num">${f2(r.val_macro_f1)}</td><td class="num">${f2(r.val_urgent_pr_auc)}</td></tr>`).join(""); }
+}
+function drawCM() {
+  const n = $("#cm-model").value, m = R.confusion[n], Q = R.meta.queues;
+  const rowMax = m.map(r => Math.max(1, r.reduce((a,b) => a+b, 0)));
+  $("#cm").innerHTML = `<table class="cm"><tr><th></th>${Q.map(q => `<th>${esc(q)}</th>`).join("")}</tr>` +
+    m.map((r,i) => `<tr><th class="row">${esc(Q[i])}</th>${r.map((v,j) => { const a = v / rowMax[i];
+      const bg = i === j ? `color-mix(in srgb, var(--good) ${Math.round(a*85)+8}%, var(--surface-2))` : (v ? `color-mix(in srgb, var(--bad) ${Math.round(a*85)+12}%, var(--surface-2))` : "var(--surface-2)");
+      return `<td class="cell" style="background:${bg};color:${a > .5 ? "var(--surface)" : "var(--ink)"}" title="true ${esc(Q[i])} → predicted ${esc(Q[j])}: ${v}">${v || ""}</td>`; }).join("")}</tr>`).join("") + `</table>`;
+}
+
+function renderUrgency() {
+  const llmName = R.llm?.name;
+  const rows = ["TF-IDF + LR", "DistilBERT", llmName].filter(n => n && R.test_scores[n]);
+  const base = R.eda?.urgent_share;
+  $("#urgency-detail").innerHTML = `<h2 style="font-size:15px">Test results at thresholds chosen on validation</h2>
+    <p class="muted" style="font-size:12.5px;margin:4px 0 10px">A ticket is flagged urgent when P(urgent) is at or above the threshold. Each threshold was set on validation to reach 0.90 recall with the best precision.${llmName && R.test_scores[llmName] ? ` The ${esc(llmName)} applies a written urgency rule instead, so it has no threshold.` : ""}</p>
+    <table><tr><th>Model</th><th class="num">Threshold</th><th class="num">Recall</th><th class="num">Precision</th><th class="num">PR-AUC</th><th class="num">Flagged</th></tr>
+    ${rows.map(n => { const u = R.test_scores[n].urgency; return `<tr><td>${esc(n)}</td><td class="num">${f2(R.thresholds[n])}</td><td class="num">${f2(u.recall)}</td><td class="num">${f2(u.precision)}</td><td class="num">${f2(u.pr_auc)}</td><td class="num">${pct(u.flagged_share)}</td></tr>`; }).join("")}</table>
+    <p class="muted" style="font-size:12.5px;margin-top:10px">Base rate: ${pct(base)} of tickets are truly urgent. A model no better than chance has PR-AUC ≈ ${f2(base)} and precision ≈ ${f2(base)}.</p>`;
+  const a = R.audit || {};
+  const bestAp = Math.max(...rows.map(n => R.test_scores[n].urgency.pr_auc || 0));
+  const weak = base != null && bestAp < base + 0.15;
+  $("#urgency-note").innerHTML = `<b>${weak ? "Urgency cannot be learned reliably from this dataset." : "How to read the urgency results"}</b><br><br>
+    When the same complaint sentence appears more than once, its urgency label disagrees with itself in
+    <b>${a.repeated_with_conflicting_urgency ?? "?"} of ${a.repeated_sentences ?? "?"}</b> cases. Even a perfect text model could not do better than
+    <b>${pct(a.urgent_binary_accuracy_ceiling_on_repeats)}</b> accuracy on those tickets. Phrases like "I need help urgently" occur at every urgency level.
+    ${weak ? `<br><br>The best PR-AUC is ${f2(bestAp)} against a chance level of ${f2(base)}. Reaching 0.90 recall therefore means flagging most tickets, which defeats the purpose of a priority lane.
+    <b>Recommendation:</b> relabel urgency with a written rule (for example failed payment, money taken, or no delivery after the promised date) before relying on this flag.` : ""}
+    ${R.llm?.urgency_consistency ? (c => `<br><br><b>LLM with a written urgency rule.</b> On ${c.repeated_sentences} sentences that appear more than once in validation and test, the dataset labels disagree with themselves on
+    <b>${c.label_disagrees}</b> and the LLM on <b>${c.llm_disagrees}</b>. The rule flags ${pct(c.llm_flagged_share)} of tickets as urgent (labels: ${pct(c.label_urgent_share)}); agreement with the labels is κ = ${f2(c.kappa_llm_vs_labels)}.`)(R.llm.urgency_consistency) : ""}`;
+}
+
+function renderRouting() {
+  const r = R.routing, n = r[chosen].tickets, proxyRate = r["Keyword rules"].misroute_rate;
+  const slider = $("#manual-rate"); slider.value = (proxyRate*100).toFixed(1);
+  $("#reset-rate").onclick = () => { slider.value = (proxyRate*100).toFixed(1); update(); };
+  slider.oninput = update;
+  function update() {
+    const mr = slider.value / 100; $("#manual-rate-val").textContent = pct(mr, 1);
+    const models = ["TF-IDF + LR", "DistilBERT", R.llm?.name].filter(k => k && r[k]);
+    const maxRate = Math.max(mr, ...models.map(k => r[k].misroute_rate), 0.01);
+    $("#routing-bars").innerHTML = `<div class="kpi"><span class="label">Misroute rate on ${n} test tickets</span></div>` +
+      bar("Manual", mr / maxRate, "var(--ink-3)", pct(mr,1)) +
+      models.map(k => bar(k === "TF-IDF + LR" ? "TF-IDF+LR" : k, r[k].misroute_rate / maxRate, k === chosen ? "var(--accent)" : "var(--q-delivery)", pct(r[k].misroute_rate,1))).join("");
+    const red = 1 - r[chosen].misroute_rate / mr, met = red >= R.criteria.misroute_reduction.target;
+    const perWeek = 3000;
+    $("#routing-stats").innerHTML = `<div class="kpi"><span class="label">${esc(chosen)} vs manual</span>
+      <div class="value" style="color:${met ? "var(--good)" : "var(--bad)"}">${red >= 0 ? pct(red) + " fewer" : pct(-red) + " more"}</div>
+      <div class="target">misrouted tickets · target ≥ ${pct(R.criteria.misroute_reduction.target)} ${statusPill(met)}</div></div>
+      <div style="margin-top:14px">
+      <div class="stat-line"><span>Misrouted out of ${n} (model)</span><b>${r[chosen].misrouted}</b></div>
+      <div class="stat-line"><span>Misrouted at assumed manual rate</span><b>${Math.round(mr*n)}</b></div>
+      <div class="stat-line"><span>At ${perWeek.toLocaleString()} tickets/week, reassignments avoided</span><b>${Math.max(0, Math.round((mr - r[chosen].misroute_rate) * perWeek)).toLocaleString()}</b></div>
+      <div class="stat-line"><span>Urgent tickets caught / total</span><b>${r[chosen].urgent_caught} / ${r[chosen].urgent_total}</b></div>
+      <div class="stat-line"><span>False urgent alarms</span><b>${r[chosen].false_alarms}</b></div>
+      <div class="stat-line"><span>Priority-lane size</span><b>${r[chosen].priority_lane_size} of ${n}</b></div></div>
+      <p class="muted" style="font-size:12px;margin-top:8px">The tickets-per-week figure is illustrative; the charter says "thousands per week".</p>`;
+  }
+  update();
+}
+
+function renderData() {
+  const a = R.audit || {}, s = a.cleaning_steps || {};
+  const cards = [
+    ["Rows", `${a.rows_raw ?? "?"}`, `The charter expected about ${a.rows_expected_in_charter ?? 3800}. After cleaning: ${s.after_dedup ?? "?"}. Split ${["train","val","test"].map(k => R.split?.[k]?.rows ?? "?").join(" / ")}.`],
+    ["Categories", `${a.n_categories_raw ?? "?"} → ${R.meta.queues.length}`, "The dataset's fine-grained categories are mapped to routing queues (table below)."],
+    ["Template text", `${a.stock_phrase_rows ?? "?"} rows`, "These rows end in one of about 9 stock phrases. The data looks synthetic, not real-world."],
+    ["Urgency label noise", `${a.repeated_with_conflicting_urgency ?? "?"}/${a.repeated_sentences ?? "?"}`, "Repeated sentences carry conflicting urgency labels."],
+    ["PII found", Object.values(a.pii_replacements || {}).reduce((x,y) => x+y, 0) + "", "Matches for e-mails, order IDs, phone numbers, URLs, addresses and names. Any match is replaced with a placeholder."],
+    ["Leakage guard", "Group split", "Near-duplicate tickets never appear on both sides of the split."],
+  ];
+  $("#audit-cards").innerHTML = cards.map(([l,v,t]) => `<div class="card kpi"><div class="label">${l}</div><div class="value" style="font-size:26px">${esc(v)}</div><div class="target">${esc(t)}</div></div>`).join("");
+  const qc = R.eda?.queue_counts || {}, mx = Math.max(...Object.values(qc), 1);
+  $("#queue-dist").innerHTML = R.meta.queues.map(q => bar(q, (qc[q]||0)/mx, qColor(q), qc[q] ?? 0)).join("");
+  const byQ = {}; Object.entries(R.meta.category_map).forEach(([c,q]) => (byQ[q] ||= []).push(c));
+  const cc = R.eda?.category_counts || {};
+  $("#map-table").innerHTML = `<tr><th>Queue</th><th>Dataset categories (rows)</th></tr>` + R.meta.queues.map(q =>
+    `<tr><td style="color:${qColor(q)};font-weight:600">${esc(q)}</td><td>${(byQ[q]||[]).map(c => `${esc(c)} <span class="muted">(${cc[c] ?? 0})</span>`).join(", ")}</td></tr>`).join("");
+}
+
+function renderErrors() {
+  const e = R.errors || [];
+  $("#error-table").innerHTML = `<tr><th>Ticket</th><th>Dataset category</th><th>True queue</th><th>Predicted</th><th class="num">Confidence</th></tr>` +
+    e.slice(0, 25).map(r => `<tr><td>${esc(r.text)}</td><td class="muted">${esc(r.Category)}</td><td style="color:${qColor(r.queue)};font-weight:600">${esc(r.queue)}</td>
+      <td style="color:${qColor(r.predicted)};font-weight:600">${esc(r.predicted)}</td><td class="num">${pct(r.confidence_chosen)}</td></tr>`).join("");
+}
+
+function renderExplorer() {
+  const rows = R.test_table || [], key = "pred:" + chosen, other = chosen === "DistilBERT" ? "pred:TF-IDF + LR" : "pred:DistilBERT";
+  const draw = () => {
+    const q = $("#ex-search").value.toLowerCase(), f = $("#ex-filter").value;
+    const sel = rows.filter(r => (!q || r.text.toLowerCase().includes(q)) &&
+      (f === "all" || (f === "wrong" && r[key] !== r.queue) || (f === "disagree" && r[key] !== r[other]) || (f === "urgent" && r.urgent === 1)));
+    $("#ex-count").textContent = `${sel.length} of ${rows.length} test tickets`;
+    const cell = (v, truth) => `<td style="font-weight:600;color:${v === truth ? "var(--good)" : "var(--bad)"}">${esc(v)}</td>`;
+    $("#ex-table").innerHTML = `<tr><th>Ticket</th><th>True queue</th><th>Keyword</th><th>TF-IDF+LR</th><th>DistilBERT</th><th>Urgency label</th><th class="num">P(urgent) ${esc(chosen === "DistilBERT" ? "BERT" : "LR")}</th></tr>` +
+      sel.slice(0, 150).map(r => `<tr><td>${esc(r.text)}</td><td>${esc(r.queue)}</td>${cell(r["pred:Keyword rules"], r.queue)}${cell(r["pred:TF-IDF + LR"], r.queue)}${cell(r["pred:DistilBERT"], r.queue)}
+        <td>${esc(r.Urgency)}</td><td class="num">${f2(r["p_urgent_" + chosen])}</td></tr>`).join("");
+  };
+  $("#ex-search").oninput = draw; $("#ex-filter").onchange = draw; draw();
+}
+
+tryAutoLoad();
+})();
+</script>
+</body>
+</html>

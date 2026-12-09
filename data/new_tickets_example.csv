@@ -1,0 +1,37 @@
+ticket,expected_queue,expected_urgent
+How do I cancel my monthly subscription before it renews?,billing,0
+How do I print a return label for these trousers?,returns,0
+"Delivery is two days later than the estimate, any update?",delivery,0
+The colour of the dress is completely different from the photos,product,0
+My account was locked after too many attempts and I can't get in,account,1
+The headphones stopped working after one week,product,0
+The website shows an error 500 when I try to update my details,account,0
+"Tracking hasn't updated in eight days, where is my parcel?",delivery,1
+The material feels cheap and the seams are coming apart,product,0
+"My card was charged two times for one order, please give me my money back",billing,1
+The site says in stock but my order was cancelled for no stock,product,0
+I never got the loyalty points from my last purchase,billing,0
+I'd like to exchange my shoes for a bigger size,returns,0
+I sent the jacket back three weeks ago and still no refund,returns,1
+"Only half of my order arrived, the second box is missing",delivery,0
+The vase arrived smashed into pieces,product,0
+How do I change the email address on my profile?,account,0
+"The kettle sparks when I switch it on, is it safe?",product,1
+The engraving on the bracelet has my name spelled wrong,other,0
+Please include a gift message saying Happy Birthday Mum,other,0
+Is gift wrapping available? It's for a wedding this Saturday,other,1
+You refunded me 15 euros but I paid 45,returns,1
+I paid but the website shows my order as failed and the money left my account,billing,1
+Could you remove the price tag since it's a present?,other,0
+My package went to my old address in another city,delivery,1
+The cart keeps emptying itself when I go to the payment page,billing,0
+I asked for no plastic packaging but it came full of plastic,other,0
+The discount code SAVE20 says it is invalid at checkout,billing,0
+Why was I charged a renewal fee when I turned off auto-renew?,billing,1
+Can you tell me which carrier is shipping my order?,delivery,0
+The app crashes every time I open my order history,account,0
+I got store credit but I asked for my money back on my card,returns,0
+Can you leave the parcel with my neighbour at number 12?,other,0
+The courier says delivered but nothing was at my door,delivery,1
+I want to delete one of the saved addresses in my account,account,0
+"I can't log in, the password reset email never arrives",account,1

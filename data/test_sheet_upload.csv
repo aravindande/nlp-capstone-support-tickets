@@ -1,0 +1,26 @@
+ticket,expected_queue
+My payment was declined three times but my bank says everything is fine,billing
+I was billed for premium membership that I never signed up for,billing
+The Black Friday price disappeared when I reached the checkout page,billing
+Please stop charging my card for the subscription I cancelled last month,billing
+The courier left my parcel in the rain and everything inside is wet,delivery
+My order says shipped but the tracking number does not work,delivery
+It has been two weeks and my order still shows processing,delivery
+I received someone else's package with a different name on it,delivery
+I returned the boots but the refund still has not arrived,returns
+Where can I find the return form for an item bought online?,returns
+The refund I received is less than what I paid,returns
+Can I swap this shirt for a different colour instead of returning it?,returns
+The zipper on my new backpack broke on the first day,product
+The phone case does not fit the model it says it is made for,product
+The sofa cushion has a large stain that was there when it arrived,product
+The jeans I ordered are listed as size 32 but the label says 30,product
+I keep getting a verification code error when I try to sign in,account
+How do I change my password? I think someone else used my account,account
+The checkout page freezes on my phone app every single time,billing
+The app logs me out every few minutes and I have to sign in again,account
+I cannot update my phone number in my profile settings,account
+Could you write Congratulations on the gift card inside the box?,other
+Please deliver after 6 pm because nobody is home during the day,other
+I asked for the necklace to be engraved with initials but it was blank,other
+Can the order be packed without any branding since it is a surprise?,other

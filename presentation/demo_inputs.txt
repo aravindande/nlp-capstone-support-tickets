@@ -1,0 +1,20 @@
+DEMO SCRIPT: three inputs, typed into the "Route one ticket" tab of `streamlit run app.py`
+
+1. TYPICAL (expected: billing, 97% confidence; "charged", "was charged" as deciding words)
+I was charged twice for the same order
+
+2. HARDER: long, noisy, with personal data (expected: delivery, 91%; "tracking", "transit" as deciding
+   words; the name, order number and e-mail become [NAME], [ORDER_ID], [EMAIL] in "Text the model saw")
+Hi team, my name is Sam Taylor. Order #AB123456 still says "in transit" after two weeks!!! The tracking hasn't moved since Monday and nobody answers. Please reply to sam.t@example.com, I need this for a birthday.
+
+3. FAILURE (explain why it fails)
+3a. Other language: the model only knows English, so it shows a warning and the prior class.
+Je n'ai jamais reçu mon colis et personne ne répond
+3b. Ambiguous ticket from the error analysis: labelled "account" in the dataset, predicted "delivery"
+    (96%), because "shipping" is the strongest delivery word. Confident AND wrong: the label is debatable.
+Shipping info shows a state I don't live in
+
+NOTE ON URGENCY: almost every ticket is flagged urgent. That is expected (threshold chosen for 0.90 recall
+on noisy labels) and is the main limit to explain.
+
+BATCH (optional, if time allows): "Route a CSV file" tab → upload data/new_tickets_example.csv

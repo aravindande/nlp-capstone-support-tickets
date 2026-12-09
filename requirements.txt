@@ -1,0 +1,10 @@
+# App (streamlit run app.py)
+streamlit>=1.40
+pandas>=2.0
+
+# Data download script and tests
+datasets>=3.0
+pytest>=8.0
+
+# The notebook installs its own extra libraries in Google Colab
+# (scikit-learn, torch, transformers, matplotlib, anthropic).
