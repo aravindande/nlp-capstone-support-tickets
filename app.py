@@ -6,6 +6,7 @@ Model logic is in src/model.py; styling is in src/ui.py and .streamlit/config.to
 
 from __future__ import annotations
 
+import importlib
 import json
 from pathlib import Path
 
@@ -14,6 +15,9 @@ import streamlit as st
 
 from src import ui
 from src.model import MAX_CHARS, TicketRouter
+
+# Hosted servers keep imported modules in memory between deploys; reload the styling so a push shows at once.
+importlib.reload(ui)
 
 ROOT = Path(__file__).resolve().parent
 RESULTS_PATH = ROOT / "dashboard" / "results.json"
