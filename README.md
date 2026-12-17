@@ -1,6 +1,6 @@
 # TicketRouter: Routing Customer Support Tickets with NLP
 
-NLP capstone · Master 2 DSBA, EDC Paris Business School · 
+NLP capstone · Master 2 DSBA, EDC Paris Business School
 
 Team: Aravind ANDE · Harshita SANIGANDLA · Mohammad Rahil
 
@@ -72,7 +72,7 @@ Course concepts used:
 | Representation | TF-IDF on words + bigrams, sublinear TF | Fast, interpretable, strong on short text | Bag of words (weaker), sentence embeddings |
 | Core task | Multi-class text classification + binary classification | Routing is a classification problem | Topic modelling (no labels used, harder to evaluate) |
 | Deep learning | Fine-tuned DistilBERT with two output heads (queue + urgency) | Understands paraphrases with no shared words | BERT-base (slower, little gain on 1.3k tickets) |
-| LLMs | Few-shot prompting of Claude with a JSON schema (notebook §9b) | No training data needed; explains each decision | — (see "Status of §9b" below) |
+| LLMs | Few-shot prompting of Claude with a JSON schema (notebook §9b) | No training data needed; explains each decision | — (implemented, not yet evaluated) |
 
 ## 4. Results
 
@@ -104,9 +104,8 @@ on validation.
   without a GPU, and its decisions can be explained word by word. `tests/test_model.py` checks that the
   app's predictions match scikit-learn (largest probability difference 0.0001).
 
-**Status of §9b (LLM):** the code is in the notebook but has not been run yet, so there are no LLM numbers
-in this table. Run the notebook with an `ANTHROPIC_API_KEY` Colab secret to fill them in, or skip the
-section in the presentation.
+**LLM approach (§9b):** few-shot prompting code is included in the notebook but has not been evaluated yet, so
+no LLM scores are reported.
 
 ## 5. How to run
 
@@ -163,19 +162,7 @@ Every push to `main` redeploys it automatically. No secret is needed: the app ma
 | `presentation/` | Slides (optional) and the three demo inputs |
 | `website/`, `website_public/` | Earlier static web version of the router (runs in the browser) |
 
-## 7. Who did what
-
-| Member | Main contribution |
-|---|---|
-| Aravind ANDE | *to fill in* |
-| Harshita SANIGANDLA | *to fill in* |
-| Mohammad Rahil | *to fill in* |
-
-**Use of AI assistants:** *to fill in*: which parts were drafted with an AI assistant, what was rejected or
-corrected, and how results were checked (for example: the scikit-learn parity test, two identical runs with
-seed 42, re-checking the audit counts by hand).
-
-## 8. Limits and next steps
+## 7. Limits and next steps
 
 1. **Data:** 1,332 short, partly templated tickets. Next: test on real tickets from a support desk.
 2. **Urgency labels are unreliable.** Next: relabel a few hundred tickets with a written urgency rule
