@@ -1,0 +1,2 @@
+# Count the Python code and notebooks, not the HTML dashboards, in GitHub's language bar
+*.html linguist-vendored
